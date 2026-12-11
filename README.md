@@ -7,6 +7,7 @@
 纯前端，所有处理都在浏览器内存里完成，文档不上传服务器。
 
 ![license](https://img.shields.io/badge/license-MIT-b3321f)
+![ci](https://github.com/wangshangdian/docweave/actions/workflows/ci.yml/badge.svg)
 ![runtime](https://img.shields.io/badge/runtime-browser%20only-1f6f5c)
 ![build](https://img.shields.io/badge/build-single%20file-4a4a4a)
 
