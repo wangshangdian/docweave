@@ -8,6 +8,14 @@
   "engines": {
     "node": ">=20"
   },
+  "homepage": "https://github.com/wangshangdian/docweave#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/wangshangdian/docweave.git"
+  },
+  "bugs": {
+    "url": "https://github.com/wangshangdian/docweave/issues"
+  },
   "scripts": {
     "dev": "vite",
     "typecheck": "tsc --noEmit",

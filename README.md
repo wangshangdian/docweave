@@ -41,6 +41,8 @@
 ### 开发
 
 ```bash
+git clone https://github.com/wangshangdian/docweave.git
+cd docweave
 npm install
 npm run dev      # 默认 http://localhost:5173
 npm run build    # 类型检查 + 打包成 dist/index.html
@@ -59,16 +61,13 @@ npm test         # 文本合并 + DOCX 导出回归测试
 
 ```mermaid
 flowchart LR
-  A[主文件 docx] --> B[逐片定位<br/>3-gram 指纹 + 最大子段和]
-  F[多个片段] --> B
-  B --> C{区间冲突?}
-  C -->|是| E[低置信度那片排除<br/>显式报冲突]
-  C -->|否| D[按原文顺序拼候选稿]
-  E --> D
-  D --> G[全篇差异<br/>段落对齐 + 词元 diff]
-  G --> H[逐处审阅]
-  H --> I[原 document.xml 补丁<br/>只改 w:t]
-  I --> J[导出 docx]
+  A["主文件 docx"] --> B["逐片定位"]
+  F["多个片段"] --> B
+  B --> C["按原文顺序拼候选稿"]
+  C --> D["全篇差异"]
+  D --> E["逐处接受 / 拒绝"]
+  E --> G["原 document.xml 打补丁"]
+  G --> H["导出 docx"]
 ```
 
 三段式流水线，每一段都刻意选了低风险做法：
