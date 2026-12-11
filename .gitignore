@@ -1,0 +1,16 @@
+# 依赖与构建缓存
+node_modules/
+.vite/
+
+# 测试与调试产物（fixtures 由 tests/make-fixtures.py 生成）
+.tmp/
+
+# 编辑器与系统文件
+.DS_Store
+Thumbs.db
+*.log
+
+# dist/ 故意提交：里面的单文件 index.html 是给非开发者直接双击使用的成品
+
+# 本地编辑器/预览配置
+.claude/

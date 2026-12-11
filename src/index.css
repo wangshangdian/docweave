@@ -1,0 +1,153 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: system-ui, -apple-system, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei UI",
+    "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", sans-serif;
+  --font-serif: "Iowan Old Style", "Palatino Linotype", Georgia, "Songti SC", "Noto Serif CJK SC",
+    "Source Han Serif SC", "SimSun", "STSong", serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
+
+  --color-desk: #ece8df;
+  --color-desk-2: #e3ded2;
+  --color-paper: #fffdf8;
+  --color-ink: #1f1c18;
+  --color-ink-2: #4f4a42;
+  --color-ink-3: #6b665d;
+  --color-line: #ddd7ca;
+  --color-line-2: #c4bdad;
+
+  /* 朱红：删除 / 拒绝 / 品牌印章 */
+  --color-seal: #b3321f;
+  --color-seal-bg: #fbe5df;
+  --color-seal-ink: #8f2412;
+  /* 松绿：新增 / 接受 */
+  --color-pine: #1d6a49;
+  --color-pine-bg: #dcefe3;
+  --color-pine-ink: #14523a;
+}
+
+@layer base {
+  html {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    background: var(--color-desk);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 2px;
+  }
+  button,
+  [role="button"],
+  label[for],
+  summary {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  ::selection {
+    background: #f3d9a8;
+  }
+  dialog::backdrop {
+    background: rgb(31 28 24 / 0.45);
+  }
+}
+
+/* ---------- 修订痕迹 ---------- */
+.d {
+  border-radius: 2px;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+  cursor: pointer;
+  scroll-margin: 140px 0;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.d-ins {
+  background: var(--color-pine-bg);
+  color: var(--color-pine-ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3px;
+  padding: 1px 0;
+}
+.d-del {
+  background: var(--color-seal-bg);
+  color: var(--color-seal-ink);
+  text-decoration: line-through;
+  text-decoration-thickness: 1.5px;
+  padding: 1px 0;
+}
+.d-acc {
+  text-decoration: underline dotted var(--color-pine);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.d-rej {
+  text-decoration: underline dotted var(--color-line-2);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+.d-mark {
+  font-family: var(--font-sans);
+  font-size: 0.8em;
+  margin-left: 2px;
+  padding: 1px 3px;
+  user-select: none;
+}
+.d-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin: 0 3px;
+  border-radius: 999px;
+  vertical-align: 0.15em;
+  text-decoration: none;
+}
+.d-dot.d-acc {
+  background: var(--color-pine);
+}
+.d-dot.d-rej {
+  background: var(--color-line-2);
+}
+.d:hover {
+  box-shadow: 0 0 0 1.5px var(--color-line-2);
+}
+.d-active,
+.d-active:hover {
+  box-shadow: 0 0 0 2px var(--color-ink);
+}
+.d-acc.d-active:not(.d-dot) {
+  background: var(--color-pine-bg);
+}
+.d-rej.d-active:not(.d-dot) {
+  background: var(--color-desk);
+}
+
+/* 文档正文 */
+.doc-text {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-break: strict;
+}
+
+/* 细滚动条（桌面端面板） */
+.thin-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-line-2) transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

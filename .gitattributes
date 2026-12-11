@@ -1,0 +1,7 @@
+* text=auto
+
+*.docx binary
+*.xlsx binary
+*.png binary
+*.jpg binary
+*.ico binary
