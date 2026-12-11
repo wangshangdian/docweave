@@ -10,6 +10,10 @@
 ![runtime](https://img.shields.io/badge/runtime-browser%20only-1f6f5c)
 ![build](https://img.shields.io/badge/build-single%20file-4a4a4a)
 
+<p align="center">
+  <img src="docs/review.png" width="640" alt="审阅界面：正文里红绿标出改动，右下逐处接受或拒绝">
+</p>
+
 ---
 
 ## 它解决什么问题
@@ -50,6 +54,10 @@ npm test         # 文本合并 + DOCX 导出回归测试
 ```
 
 ## 使用
+
+<p align="center">
+  <img src="docs/setup.png" width="560" alt="输入页：一份主文件加多份改稿片段">
+</p>
 
 1. 选主文件：拖入完整原文 `.docx`，或切换成「粘贴文字」。
 2. 把改稿拖进片段区，或点「选择一个或多个 .docx」，也可以直接粘贴。
